@@ -98,7 +98,7 @@ if (typeof GM_info === 'undefined' && typeof GM === 'undefined' && typeof unsafe
 
     // --- Engine 1: VPLINK (New Cookie & 70s Countdown Bypass Engine) ---
     const runVplink = function(){
-        (()=>{document.cookie="adcadg=insurance,online_colleges,study_abroad,finance,loan; path=/; max-age=3600;";document.cookie="eonudb=insurance,online_colleges,study_abroad,finance,loan; path=/; max-age=3600;";document.cookie="user_in=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";document.cookie="user_eiop1=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";["adOverlay","ggd-container","block-cont-1"].forEach(i=>{let e=document.getElementById(i);if(e)e.remove()});let g=document.getElementById("gcont");if(g)g.style.position="static";try{if(typeof counter!=="undefined")clearInterval(counter);if(typeof monitor!=="undefined")clearInterval(monitor)}catch(e){}let run=(i,el)=>{try{window.count=-1;if(typeof timer==="function")timer();if(typeof counter!=="undefined")clearInterval(counter)}catch(e){}el.style.display="block";let t=el.matches("a,button")?el:(el.querySelector("a,button")||el);let a=t.closest("a");if(a)a.removeAttribute("target");if(i==="cross-snp2"){document.cookie="_uocat=value; path=/; max-age=86400";if(a&&a.href){location.href=a.href;return}}if(i==="btn7"){let b1=document.getElementById("btn1");if(b1)b1.removeAttribute("target");t.click();return}let o=window.open;window.open=u=>{location.href=u};try{t.click()}finally{window.open=o}};for(let i of["tp-snp2","cross-snp2"]){let el=document.getElementById(i);if(el){run(i,el);return}}for(let i of["btn7","cs-block-snp","getlink","btn1","btn6"]){let el=document.getElementById(i);if(el){if(window.__bmT)return;window.__bmT=1;let d=document.createElement("div"),s=document.createElement("div"),n=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:rgba(10,12,16,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:lime;font-family:sans-serif;text-align:center";s.style.cssText="font-size:20px;color:white;opacity:0.8";s.textContent="Please wait...";n.style.cssText="font-size:72px;font-weight:bold";d.append(s,n);document.body.style.overflow="hidden";document.body.appendChild(d);let end=Date.now()+70000,iv,tick=()=>{let left=Math.ceil((end-Date.now())/1000);if(left<=0){clearInterval(iv);s.textContent="";n.style.fontSize="40px";n.textContent="Running...";run(i,el)}else n.textContent=left+"s"};tick();iv=setInterval(tick,250);return}}let gl=document.querySelector("a.get-link");if(gl&&gl.href&&gl.href.startsWith("http"))location.href=gl.href})();
+        (()=>{document.cookie="adcadg=insurance,online_colleges,study_abroad,finance,loan; path=/; max-age=3600;";document.cookie="eonudb=insurance,online_colleges,study_abroad,finance,loan; path=/; max-age=3600;";document.cookie="user_in=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";document.cookie="user_eiop1=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";["adOverlay","ggd-container","block-cont-1"].forEach(i=>{let e=document.getElementById(i);if(e)e.remove()});let g=document.getElementById("gcont");if(g)g.style.position="static";try{if(typeof counter!=="undefined")clearInterval(counter);if(typeof monitor!=="undefined")clearInterval(monitor)}catch(e){}let run=(i,el)=>{try{window.count=-1;if(typeof timer==="function")timer();if(typeof counter!=="undefined")clearInterval(counter)}catch(e){}el.style.display="block";let t=el.matches("a,button")?el:(el.querySelector("a,button")||el);let a=t.closest("a");if(a)a.removeAttribute("target");if(i==="cross-snp2"){document.cookie="_uocat=value; path=/; max-age=86400";if(a&&a.href){location.href=a.href;return}}if(i==="btn7"){let b1=document.getElementById("btn1");if(b1)b1.removeAttribute("target");t.click();return}let o=window.open;window.open=u=>{location.href=u};try{t.click()}finally{window.open=o}};for(let i of["tp-snp2","cross-snp2"]){let el=document.getElementById(i);if(el){run(i,el);return}}for(let i of["btn7","cs-block-snp","getlink","btn1","btn6"]){let el=document.getElementById(i);if(el){if(window.__bmT)return;window.__bmT=1;showStyledCountdown(15,()=>run(i,el),()=>{window.__bmT=0});return}}let gl=document.querySelector("a.get-link");if(gl&&gl.href&&gl.href.startsWith("http"))location.href=gl.href})();
     };
 
 const runArolink = function(){
@@ -262,27 +262,150 @@ const runArolink = function(){
         }
     };
 
-    const modal = d.createElement("div");
-    modal.id = "__rabindra_vp_aro_modal";
-    modal.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:2147483647;display:flex;justify-content:center;align-items:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;";
+    // Automatic engine selection: known domains first, then exclusive page markers.
+    const host = location.hostname.toLowerCase().replace(/^www\./, '');
+    const domainMatches = (domains) => domains.some(x => host === x || host.endsWith('.' + x));
+    const vpDomains = ['vplink.in', 'vplinks.in', 'vplink.com', 'vplinks.com'];
+    const aroDomains = ['arlinks.in', 'arolinks.com'];
+    const labelMatch = (labels) => host.split('.').some(x => labels.includes(x));
 
-    const card = d.createElement("div");
-    card.style.cssText = "background:#0f172a;border:1px solid #334155;border-radius:16px;padding:24px 20px;width:90%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,0.8);text-align:center;box-sizing:border-box;";
+    let autoStarted = false;
+    let autoObserver = null;
+    let autoTimeout = null;
 
-    card.innerHTML = '<div style="font-size:18px;font-weight:800;color:#f8fafc;letter-spacing:1px;margin-bottom:6px;">RABINDRA BYPASS</div><div style="font-size:12px;font-weight:600;color:#94a3b8;letter-spacing:0.5px;margin-bottom:20px;">CHOOSE BYPASS ENGINE:</div><button id="__btn_vplink" style="width:100%;background:#0284c7;color:#ffffff;border:none;border-radius:10px;padding:15px;font-size:16px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-bottom:12px;box-shadow:0 4px 14px rgba(2,132,199,0.3);">VPLINK</button><button id="__btn_arolink" style="width:100%;background:#10b981;border:none;color:#ffffff;border-radius:10px;padding:15px;font-size:16px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.3);">AROLINK</button>';
-
-    modal.appendChild(card);
-    (d.body || d.documentElement).appendChild(modal);
-
-    d.getElementById("__btn_vplink").onclick = () => {
-        modal.remove();
-        runVplink();
+    // UI is generated from JavaScript; no standalone HTML file is required.
+    const ensureUiStyles = () => {
+        if (d.getElementById('__rab_ui_styles')) return;
+        const style = d.createElement('style');
+        style.id = '__rab_ui_styles';
+        style.textContent = `
+          .rab-ui-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:2147483647}
+          .rab-ui-modal{position:relative;width:100%;max-width:420px;padding:26px 24px 28px;border-radius:26px;background:linear-gradient(135deg,rgba(160,40,255,.55) 0,rgba(160,40,255,0) 22%),linear-gradient(315deg,rgba(160,40,255,.5) 0,rgba(160,40,255,0) 16%),radial-gradient(circle at 50% 0,#14061f 0,#05010a 70%);border:2px solid #a53cff;box-shadow:0 0 22px rgba(165,60,255,.55),inset 0 0 28px rgba(140,40,255,.25);overflow:hidden;color:#fff;font-family:"Segoe UI",Roboto,Arial,sans-serif;box-sizing:border-box}
+          .rab-ui-modal:before,.rab-ui-modal:after{content:"";position:absolute;width:120px;height:14px;background:linear-gradient(90deg,transparent,rgba(190,90,255,.7),transparent);transform:rotate(-45deg);pointer-events:none}
+          .rab-ui-modal:before{top:34px;left:-26px}.rab-ui-modal:after{bottom:30px;right:-26px}
+          .rab-ui-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:2px solid #b44cff;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+          .rab-ui-logo{text-align:center;margin-top:6px}.rab-ui-logo svg{width:100px;height:70px;display:block;margin:0 auto}
+          .rab-ui-title{font-size:44px;font-weight:800;font-style:italic;letter-spacing:-1px;line-height:1;margin-top:2px;background:linear-gradient(180deg,#fff 30%,#bbb);-webkit-background-clip:text;background-clip:text;color:transparent}
+          .rab-ui-title span{background:linear-gradient(180deg,#c06bff,#8a1fff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:6px}
+          .rab-ui-divider{display:flex;align-items:center;gap:14px;margin:20px 6px 16px}.rab-ui-divider i{flex:1;height:2px;background:linear-gradient(90deg,#7a2cff,#c9a2ff 60%,transparent)}.rab-ui-divider i:last-child{background:linear-gradient(270deg,#7a2cff,#c9a2ff 60%,transparent)}.rab-ui-divider svg{width:30px;height:24px;flex:none}
+          .rab-ui-select{display:flex;align-items:center;justify-content:center;gap:14px;font-size:24px;font-weight:800;margin-bottom:18px;text-align:center}.rab-ui-select svg{width:34px;height:34px;flex:none}
+          .rab-ui-btn{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:64px;margin-top:16px;padding:0 22px;border-radius:20px;color:#fff;text-decoration:none;font-size:24px;font-weight:800;cursor:pointer;border:2px solid;transition:transform .15s;box-sizing:border-box}.rab-ui-btn:active{transform:scale(.97)}.rab-ui-btn span{position:absolute;left:0;right:0;text-align:center;pointer-events:none}.rab-ui-btn svg{width:30px;height:30px;flex:none}.rab-ui-btn .rab-ui-arrow{width:22px;height:22px}
+          .rab-ui-btn.vp{background:linear-gradient(180deg,#5a1fb8 0,#2a0b5c 55%,#3a128a 100%);border-color:#a53cff;box-shadow:0 0 14px rgba(165,60,255,.6),inset 0 0 18px rgba(190,110,255,.45)}
+          .rab-ui-btn.aro{background:linear-gradient(180deg,#7a0010 0,#2a0005 55%,#4a000a 100%);border-color:#ff1a2e;box-shadow:0 0 14px rgba(255,26,46,.65),inset 0 0 18px rgba(255,70,80,.5)}
+          .rab-ui-count{font-size:64px;font-weight:800;text-align:center;line-height:1.05;margin:12px 0 8px;color:#fff;text-shadow:0 0 18px rgba(165,60,255,.7);font-variant-numeric:tabular-nums}
+          .rab-ui-sub{font-size:15px;font-weight:700;letter-spacing:2px;text-align:center;color:#c9a2ff}
+          @media(max-width:380px){.rab-ui-modal{padding:22px 18px 24px}.rab-ui-title{font-size:38px}.rab-ui-select{font-size:20px}.rab-ui-btn{font-size:21px}}
+        `;
+        (d.head || d.documentElement).appendChild(style);
     };
 
-    d.getElementById("__btn_arolink").onclick = () => {
-        modal.remove();
-        runArolink();
+    const logoMarkup = '<div class="rab-ui-logo"><svg viewBox="0 0 100 70" fill="none"><path d="M10 48c-8-12 12-26 40-24" stroke="#ddd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M92 26c8 12-12 26-40 24" stroke="#ddd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M56 2 30 40h18l-6 28 28-40H52z" fill="#8f1fff"/></svg><div class="rab-ui-title">Shortner<span>3.0</span></div></div>';
+    const dividerMarkup = '<div class="rab-ui-divider"><i></i><svg viewBox="0 0 30 24" fill="#b44cff"><path d="M2 6l6 6 7-10 7 10 6-6-3 16H5z"/><rect x="5" y="20" width="20" height="3" rx="1"/></svg><i></i></div>';
+    const selectIconMarkup = '<svg viewBox="0 0 34 34" fill="none" stroke="#9a35ff" stroke-width="3" stroke-linecap="round"><circle cx="17" cy="17" r="9"/><circle cx="17" cy="17" r="3" fill="#9a35ff"/><path d="M17 2v7M17 25v7M2 17h7M25 17h7"/></svg>';
+    const linkIconMarkup = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    const arrowMarkup = '<svg class="rab-ui-arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>';
+
+    const showManualMenu = () => {
+        if (d.getElementById('__rab_manual_menu')) return;
+        ensureUiStyles();
+        const overlay = d.createElement('div');
+        overlay.id = '__rab_manual_menu';
+        overlay.className = 'rab-ui-overlay';
+        overlay.innerHTML = `<div class="rab-ui-modal" role="dialog" aria-modal="true" aria-label="Select target">
+          <button class="rab-ui-close" type="button" aria-label="Close">&#10005;</button>
+          ${logoMarkup}
+          ${dividerMarkup}
+          <div class="rab-ui-select">${selectIconMarkup}SELECT TARGET:</div>
+          <a class="rab-ui-btn vp" href="#" id="rab-ui-vplink">${linkIconMarkup}<span>VPLINK</span>${arrowMarkup}</a>
+          <a class="rab-ui-btn aro" href="#" id="rab-ui-arolink">${linkIconMarkup}<span>AROLINK</span>${arrowMarkup}</a>
+        </div>`;
+        (d.body || d.documentElement).appendChild(overlay);
+        const cleanup = () => { overlay.remove(); };
+        overlay.querySelector('.rab-ui-close').addEventListener('click', cleanup);
+        overlay.querySelector('#rab-ui-vplink').addEventListener('click', (e) => { e.preventDefault(); cleanup(); runVplink(); });
+        overlay.querySelector('#rab-ui-arolink').addEventListener('click', (e) => { e.preventDefault(); cleanup(); runArolink(); });
     };
+
+    const showStyledCountdown = (seconds, onDone, onCancel) => {
+        ensureUiStyles();
+        const overlay = d.createElement('div');
+        overlay.id = '__rab_timer_overlay';
+        overlay.className = 'rab-ui-overlay';
+        overlay.innerHTML = `<div class="rab-ui-modal" role="dialog" aria-modal="true" aria-label="Automatic continue countdown">
+          <button class="rab-ui-close" type="button" aria-label="Cancel">&#10005;</button>
+          ${logoMarkup}
+          ${dividerMarkup}
+          <div class="rab-ui-select">${selectIconMarkup}PLEASE WAIT</div>
+          <div class="rab-ui-count"></div>
+          <div class="rab-ui-sub">AUTO CONTINUE</div>
+        </div>`;
+        (d.body || d.documentElement).appendChild(overlay);
+        const count = overlay.querySelector('.rab-ui-count');
+        const close = overlay.querySelector('.rab-ui-close');
+        let interval = null;
+        let stopped = false;
+        const finish = (cancelled) => {
+            if (stopped) return;
+            stopped = true;
+            if (interval) clearInterval(interval);
+            overlay.remove();
+            if (cancelled) { if (onCancel) onCancel(); }
+            else if (onDone) onDone();
+        };
+        close.addEventListener('click', () => finish(true));
+        const end = Date.now() + seconds * 1000;
+        const tick = () => {
+            const left = Math.ceil((end - Date.now()) / 1000);
+            if (left <= 0) { count.textContent = 'Running...'; finish(false); }
+            else count.textContent = left + 's';
+        };
+        tick();
+        interval = setInterval(tick, 250);
+    };
+
+    const inspectEngine = () => {
+        if (autoStarted) return true;
+        const vpHost = domainMatches(vpDomains) || labelMatch(['vplink', 'vplinks']);
+        const aroHost = domainMatches(aroDomains) || labelMatch(['arlink', 'arlinks', 'arolink', 'arolinks']);
+        let engine = '';
+
+        if (vpHost !== aroHost) {
+            engine = vpHost ? 'vplink' : 'arolink';
+        } else if (!vpHost && !aroHost) {
+            const vpMarker = !!(
+                d.getElementById('tp-snp2') ||
+                d.getElementById('cs-block-snp') ||
+                d.getElementById('getlink') ||
+                d.querySelector('a.get-link')
+            );
+            const aroMarker = !!(
+                d.getElementById('ce-wait1') ||
+                d.getElementById('ce-time') ||
+                d.getElementById('startCountdownBtn') ||
+                d.getElementById('link1s-time')
+            );
+            if (vpMarker !== aroMarker) engine = vpMarker ? 'vplink' : 'arolink';
+        }
+
+        if (!engine) return false;
+        autoStarted = true;
+        if (autoObserver) autoObserver.disconnect();
+        if (autoTimeout) clearTimeout(autoTimeout);
+        if (engine === 'vplink') runVplink();
+        else runArolink();
+        return true;
+    };
+
+    if (!inspectEngine()) {
+        autoObserver = new MutationObserver(inspectEngine);
+        autoObserver.observe(d.documentElement, { childList: true, subtree: true });
+        autoTimeout = setTimeout(() => {
+            if (!inspectEngine()) {
+                if (autoObserver) autoObserver.disconnect();
+                showManualMenu();
+            }
+        }, 10000);
+    }
 })();
         
 }
